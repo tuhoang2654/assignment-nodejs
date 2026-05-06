@@ -1,0 +1,24 @@
+{
+  "name": "simple-shop-node-core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/app.js",
+  "scripts": {
+    "seed": "node src/seed.js",
+    "cli": "node src/app.js cli",
+    "server": "node src/app.js server",
+    "dev:server": "nodemon src/app.js server",
+    "dev:cli": "nodemon src/app.js cli"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+

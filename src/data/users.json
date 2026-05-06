@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Admin",
+    "email": "admin@shop.local",
+    "passwordHash": "pbkdf2$sha256$120000$41dc72ceb33eb503c63985c74b681765$a1f32402513d35f063f0f18840a18ba34377b4180f9faf9ea58f1e35fb7a88b6",
+    "role": "admin",
+    "createdAt": "2026-05-06T03:28:45.332Z",
+    "updatedAt": "2026-05-06T03:28:45.332Z"
+  },
+  {
+    "id": 2,
+    "name": "Nguyễn Văn A",
+    "email": "a@gmail.com",
+    "passwordHash": "pbkdf2$sha256$120000$1e2674dae4b723b24818db5bae612894$38c3c5756bac60279618eb9f04a8146c065de44491b20296cd00a13a5a836a45",
+    "role": "user",
+    "createdAt": "2026-05-06T03:28:45.344Z",
+    "updatedAt": "2026-05-06T03:28:45.344Z"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "iPhone 15",
+    "price": 25000000,
+    "stock": 100,
+    "category": "Điện thoại",
+    "createdAt": "2026-05-06T03:28:45.346Z",
+    "updatedAt": "2026-05-06T03:28:45.346Z"
+  },
+  {
+    "id": 2,
+    "name": "Samsung S24",
+    "price": 20000000,
+    "stock": 80,
+    "category": "Điện thoại",
+    "createdAt": "2026-05-06T03:28:45.346Z",
+    "updatedAt": "2026-05-06T03:28:45.346Z"
+  },
+  {
+    "id": 3,
+    "name": "MacBook Air M3",
+    "price": 32000000,
+    "stock": 30,
+    "category": "Laptop",
+    "createdAt": "2026-05-06T03:28:45.346Z",
+    "updatedAt": "2026-05-06T03:28:45.346Z"
+  }
+]
