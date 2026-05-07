@@ -7,6 +7,7 @@ function createCartModel({ db }) {
     const carts = await db.list(TABLE);
     let cart = carts.find((c) => Number(c.userId) === Number(userId)) || null;
     if (!cart) {
+      // Tao gio hang rong lan dau user truy cap.
       cart = await db.insert(TABLE, { userId: Number(userId), items: [] });
     }
     return cart;
@@ -27,6 +28,7 @@ function createCartModel({ db }) {
     const cart = await getCartByUserId(userId);
     const items = Array.isArray(cart.items) ? [...cart.items] : [];
     const idx = items.findIndex((i) => Number(i.productId) === Number(productId));
+    // Neu san pham da co trong gio thi cong don so luong.
     if (idx === -1) items.push({ productId: Number(productId), quantity: q });
     else items[idx] = { ...items[idx], quantity: Number(items[idx].quantity) + q };
     return await setCartItems(userId, items);

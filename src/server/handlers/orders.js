@@ -8,7 +8,7 @@ async function createFromCart(req, res, ctx) {
   if (items.length === 0) throw new AppError("Cart is empty", 400);
 
   let total = 0;
-  // Validate + compute total
+  // Kiem tra ton kho va tinh tong tien truoc khi tao don hang.
   for (const it of items) {
     const p = await ctx.models.products.getById(Number(it.productId));
     if (!p) throw new AppError(`Product not found: ${it.productId}`, 404);
@@ -16,7 +16,7 @@ async function createFromCart(req, res, ctx) {
     total += Number(p.price) * Number(it.quantity);
   }
 
-  // Decrease stock
+  // Sau khi validate thanh cong moi tru ton kho cho tung san pham.
   for (const it of items) {
     const p = await ctx.models.products.getById(Number(it.productId));
     await ctx.models.products.update(p.id, { stock: Number(p.stock) - Number(it.quantity) });

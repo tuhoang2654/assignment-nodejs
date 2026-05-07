@@ -5,6 +5,7 @@ const { sendJson } = require("../utils/http");
 const { AppError } = require("../utils/errors");
 
 function errorToResponse(err) {
+  // AppError la loi co chu dich, co the tra thang status code cho client.
   if (err instanceof AppError) {
     return { statusCode: err.statusCode || 400, body: { error: err.code, message: err.message } };
   }
@@ -12,6 +13,7 @@ function errorToResponse(err) {
 }
 
 async function startServer({ config }) {
+  // Tao model mot lan khi server start, cac request dung chung lop truy cap du lieu.
   const models = createModels({ config });
   const router = buildApiRouter();
 
@@ -30,6 +32,7 @@ async function startServer({ config }) {
       const ctx = { config, models, user: null, query: {}, params: {} };
       const handled = await router.handle(req, res, ctx);
       if (!handled) {
+        // Neu khong route nao match thi tra 404 JSON thong nhat.
         sendJson(res, 404, { error: "NOT_FOUND", message: "Route not found" });
       }
     } catch (err) {

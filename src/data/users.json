@@ -3,18 +3,18 @@
     "id": 1,
     "name": "Admin",
     "email": "admin@shop.local",
-    "passwordHash": "pbkdf2$sha256$120000$41dc72ceb33eb503c63985c74b681765$a1f32402513d35f063f0f18840a18ba34377b4180f9faf9ea58f1e35fb7a88b6",
+    "passwordHash": "pbkdf2$sha256$120000$5e46ed3378abd1a81e2840c798882859$8e0c93f5fac910de6c219e026841640b9e1c5357cc2ad35ecb754aa6c7c45da3",
     "role": "admin",
-    "createdAt": "2026-05-06T03:28:45.332Z",
-    "updatedAt": "2026-05-06T03:28:45.332Z"
+    "createdAt": "2026-05-07T13:24:03.149Z",
+    "updatedAt": "2026-05-07T13:24:03.149Z"
   },
   {
     "id": 2,
     "name": "Nguyễn Văn A",
     "email": "a@gmail.com",
-    "passwordHash": "pbkdf2$sha256$120000$1e2674dae4b723b24818db5bae612894$38c3c5756bac60279618eb9f04a8146c065de44491b20296cd00a13a5a836a45",
+    "passwordHash": "pbkdf2$sha256$120000$7dea7e42fcbb7afe3b45210df14f4dc0$71bf6ffa24a10694048647f86aca1763ca0d3f74cd1e4093fe3b04d5f034bc54",
     "role": "user",
-    "createdAt": "2026-05-06T03:28:45.344Z",
-    "updatedAt": "2026-05-06T03:28:45.344Z"
+    "createdAt": "2026-05-07T13:24:03.174Z",
+    "updatedAt": "2026-05-07T13:24:03.174Z"
   }
 ]

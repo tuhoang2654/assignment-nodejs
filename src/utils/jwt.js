@@ -15,6 +15,7 @@ function base64urlJson(obj) {
 function sign(payload, secret, { expiresInSeconds = 86400 } = {}) {
   const header = { alg: "HS256", typ: "JWT" };
   const now = Math.floor(Date.now() / 1000);
+  // Them iat/exp de token co thoi diem phat hanh va het han ro rang.
   const fullPayload = { ...payload, iat: now, exp: now + expiresInSeconds };
 
   const part1 = base64urlJson(header);
@@ -34,6 +35,7 @@ function verify(token, secret) {
   const expected = crypto.createHmac("sha256", secret).update(data).digest("base64")
     .replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 
+  // So sanh chu ky bang timingSafeEqual de giam rui ro timing attack.
   if (!timingSafeEqualStr(p3, expected)) return { ok: false, error: "Invalid signature" };
 
   let payload;

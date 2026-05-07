@@ -13,6 +13,7 @@ function createProductModel({ db }) {
     let items = await db.list(TABLE);
 
     if (search) {
+      // Tim kiem don gian theo ten san pham, khong phan biet hoa thuong.
       const q = String(search).trim().toLowerCase();
       items = items.filter((p) => String(p.name || "").toLowerCase().includes(q));
     }
@@ -23,6 +24,7 @@ function createProductModel({ db }) {
     }
 
     if (limit !== undefined) {
+      // Gioi han toi da 200 item de tranh tra response qua lon.
       const l = Math.max(0, Math.min(200, Number(limit)));
       if (Number.isFinite(l)) items = items.slice(0, l);
     }

@@ -20,6 +20,7 @@ async function ensureJsonFile(filePath, defaultValue) {
 async function readJson(filePath, defaultValue) {
   await ensureJsonFile(filePath, defaultValue);
   const raw = await fs.readFile(filePath, "utf8");
+  // File rong duoc xem nhu gia tri mac dinh de tranh JSON.parse bi loi.
   if (!raw.trim()) return defaultValue;
   return JSON.parse(raw);
 }
@@ -35,6 +36,7 @@ function enqueueWrite(filePath, fn) {
 async function writeJsonAtomic(filePath, value) {
   await ensureDir(path.dirname(filePath));
   const tmpPath = `${filePath}.${Date.now()}.tmp`;
+  // Ghi vao file tam roi rename de han che file JSON bi hong khi ghi dang do.
   await fs.writeFile(tmpPath, JSON.stringify(value, null, 2), "utf8");
   await fs.rename(tmpPath, filePath);
 }
@@ -60,6 +62,7 @@ function createDb({ dataDir }) {
       const items = await readJson(p, []);
       const maxId = items.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0);
       const now = new Date().toISOString();
+      // ID tang dan theo gia tri lon nhat hien co trong bang JSON.
       const item = { id: maxId + 1, ...data, createdAt: now, updatedAt: now };
       items.push(item);
       await writeJsonAtomic(p, items);

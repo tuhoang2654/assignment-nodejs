@@ -8,6 +8,7 @@ const { requireAuth, requireAdmin } = require("../middleware/auth");
 function buildApiRouter() {
   const r = createRouter();
 
+  // Nhom route xac thuc: dang ky, dang nhap va xem ho so user hien tai.
   // Auth
   r.post("/api/auth/register", authHandlers.register);
   r.post("/api/auth/login", authHandlers.login);
@@ -18,6 +19,7 @@ function buildApiRouter() {
   r.get("/api/products/:id", productHandlers.getById);
 
   // Products (admin)
+  // Cac thao tac thay doi san pham bat buoc user phai la admin.
   r.post("/api/products", requireAuth(), requireAdmin(), productHandlers.create);
   r.put("/api/products/:id", requireAuth(), requireAdmin(), productHandlers.update);
   r.del("/api/products/:id", requireAuth(), requireAdmin(), productHandlers.remove);

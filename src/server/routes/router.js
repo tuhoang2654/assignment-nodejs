@@ -30,11 +30,13 @@ function createRouter() {
     const pathname = parsed.pathname || "/";
     const method = (req.method || "GET").toUpperCase();
 
+    // Tim route dau tien co method va path khop voi request.
     for (const r of routes) {
       if (r.method !== method) continue;
       const m = pathname.match(r.re);
       if (!m) continue;
 
+      // Chuyen cac doan ":id" trong URL thanh ctx.params.id.
       const params = {};
       for (let i = 0; i < r.keys.length; i++) params[r.keys[i]] = m[i + 1];
       const reqCtx = { ...ctx, query: parsed.query || {}, params };

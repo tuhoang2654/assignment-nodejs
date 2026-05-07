@@ -18,6 +18,7 @@ function createUserModel({ db }) {
     if (!name || !email || !password) throw new AppError("Missing name/email/password", 400);
     const existing = await findByEmail(email);
     if (existing) throw new AppError("Email already registered", 409);
+    // Chi luu passwordHash, khong luu password goc vao file users.json.
     const passwordHash = hashPassword(String(password));
     const user = await db.insert(TABLE, {
       name: String(name),
@@ -46,6 +47,7 @@ function createUserModel({ db }) {
   }
 
   function sanitize(user) {
+    // Loai passwordHash truoc khi tra user ra API/CLI.
     const { passwordHash, ...rest } = user;
     return rest;
   }
