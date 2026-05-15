@@ -16,13 +16,13 @@ async function seed() {
   // Users
   const admin = await models.users.register({
     name: "Admin",
-    email: "admin@shop.local",
+    email: "admin@gmail.com",
     password: "admin123",
     role: "admin"
   });
   const user = await models.users.register({
-    name: "Nguyễn Văn A",
-    email: "a@gmail.com",
+    name: "Hoàng Anh Tú",
+    email: "tuhoang@gmail.com",
     password: "123456",
     role: "user"
   });
@@ -32,7 +32,7 @@ async function seed() {
   const c2 = await models.categories.add({ name: "Laptop" });
 
   // Products
-  await models.products.add({ name: "iPhone 15", price: 25000000, stock: 100, category: c1.name });
+  await models.products.add({ name: "iPhone 16", price: 25000000, stock: 100, category: c1.name });
   await models.products.add({ name: "Samsung S24", price: 20000000, stock: 80, category: c1.name });
   await models.products.add({ name: "MacBook Air M3", price: 32000000, stock: 30, category: c2.name });
 

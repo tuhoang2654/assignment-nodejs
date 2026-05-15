@@ -28,7 +28,7 @@ async function runCli(argv, { config }) {
   }
 
   try {
-    await mod[command](ctx);
+    await mod[command](ctx); // chạy command
   } catch (err) {
     const msg = (err && err.message) ? err.message : String(err);
     ctx.stderr.write(chalk.red(`Error: ${msg}\n`));

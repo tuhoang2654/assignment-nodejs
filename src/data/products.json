@@ -1,12 +1,12 @@
 [
   {
     "id": 1,
-    "name": "iPhone 15",
+    "name": "iPhone 16",
     "price": 25000000,
     "stock": 100,
     "category": "Điện thoại",
-    "createdAt": "2026-05-07T13:24:03.179Z",
-    "updatedAt": "2026-05-07T13:24:03.179Z"
+    "createdAt": "2026-05-15T04:08:14.078Z",
+    "updatedAt": "2026-05-15T04:08:14.078Z"
   },
   {
     "id": 2,
@@ -14,8 +14,8 @@
     "price": 20000000,
     "stock": 80,
     "category": "Điện thoại",
-    "createdAt": "2026-05-07T13:24:03.180Z",
-    "updatedAt": "2026-05-07T13:24:03.180Z"
+    "createdAt": "2026-05-15T04:08:14.079Z",
+    "updatedAt": "2026-05-15T04:08:14.079Z"
   },
   {
     "id": 3,
@@ -23,7 +23,7 @@
     "price": 32000000,
     "stock": 30,
     "category": "Laptop",
-    "createdAt": "2026-05-07T13:24:03.182Z",
-    "updatedAt": "2026-05-07T13:24:03.182Z"
+    "createdAt": "2026-05-15T04:08:14.080Z",
+    "updatedAt": "2026-05-15T04:08:14.080Z"
   }
 ]
